@@ -1,0 +1,158 @@
+!DOCTYPE html
+html lang=es
+head
+meta charset=UTF-8 
+meta name=viewport content=width=device-width, initial-scale=1 
+titleCarta de San Valentín ❤️title
+style
+  @import url('httpsfonts.googleapis.comcss2family=Parisienne&family=Georgia&display=swap');
+
+  body {
+    margin 0; padding 0;
+    background linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family 'Georgia', serif;
+    height 100vh;
+    overflow hidden;
+    display flex;
+    justify-content center;
+    align-items center;
+  }
+
+   Fondo con corazones animados 
+  .heart {
+    position fixed;
+    font-size 24px;
+    color #e63946;
+    user-select none;
+    animation-name fall;
+    animation-timing-function linear;
+    animation-iteration-count infinite;
+  }
+
+  @keyframes fall {
+    0% { transform translateY(-50px) translateX(0) rotate(0deg); opacity 1; }
+    100% { transform translateY(110vh) translateX(50px) rotate(360deg); opacity 0; }
+  }
+
+  .card {
+    background white;
+    max-width 600px;
+    padding 40px 30px 50px 30px;
+    border-radius 20px;
+    box-shadow 0 15px 40px rgba(0,0,0,0.3);
+    text-align center;
+    color #333;
+    position relative;
+    min-height 320px;
+  }
+
+  h1 {
+    font-family 'Parisienne', cursive;
+    font-size 3.2rem;
+    color #e63946;
+    margin-bottom 20px;
+  }
+
+  p {
+    font-size 1.15rem;
+    line-height 1.6;
+    margin 18px 0;
+  }
+
+  .signature {
+    margin-top 30px;
+    font-weight bold;
+    font-size 1.3rem;
+    color #e63946;
+  }
+
+  button {
+    margin-top 25px;
+    background #e63946;
+    border none;
+    color white;
+    padding 12px 28px;
+    font-size 1.1rem;
+    border-radius 30px;
+    cursor pointer;
+    transition background-color 0.3s ease;
+    font-family 'Georgia', serif;
+  }
+
+  buttonhover {
+    background #d62828;
+  }
+
+  .fadeIn {
+    animation fadeInAnim 0.8s ease forwards;
+    opacity 0;
+  }
+
+  @keyframes fadeInAnim {
+    to { opacity 1; }
+  }
+style
+head
+body
+
+div class=card
+  h1Feliz San Valentín ❤️h1
+
+  div id=fase1 class=fase fadeIn
+    pDesde que llegaste a mi vida, todo cambió para mejor.p
+    button onclick=mostrarFase(2)Siguientebutton
+  div
+
+  div id=fase2 class=fase style=displaynone;
+    pTu sonrisa ilumina mis días y tu abrazo es mi lugar favorito.p
+    button onclick=mostrarFase(3)Siguientebutton
+  div
+
+  div id=fase3 class=fase style=displaynone;
+    pGracias por ser mi compañera, mi paz y mi felicidad.p
+    button onclick=mostrarFase(4)Siguientebutton
+  div
+
+  div id=fase4 class=fase style=displaynone;
+    pPrometo seguir construyendo recuerdos hermosos contigo.p
+    div class=signature
+      Con todo mi amor,br
+      [Adrian]
+    div
+  div
+div
+
+script
+   Función para mostrar una fase y ocultar las demás
+  function mostrarFase(n) {
+    const fases = document.querySelectorAll('.fase');
+    fases.forEach((f, i) = {
+      f.style.display = (i === n - 1)  'block'  'none';
+      if(i === n -1){
+        f.classList.add('fadeIn');
+      } else {
+        f.classList.remove('fadeIn');
+      }
+    });
+  }
+
+   Crear corazones animados de fondo
+  function crearCorazones() {
+    const cantidad = 20;
+    for(let i=0; icantidad; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '❤️';
+      heart.style.left = Math.random()  100 + 'vw';
+      heart.style.animationDuration = (5 + Math.random()  5) + 's';
+      heart.style.fontSize = (16 + Math.random()  30) + 'px';
+      heart.style.animationDelay = (Math.random()  10) + 's';
+      document.body.appendChild(heart);
+    }
+  }
+
+  crearCorazones();
+script
+
+body
+html
